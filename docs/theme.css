@@ -1,0 +1,33 @@
+/* ============================================================
+   ZEEMO 学习空间 · 设计系统
+   教育科技风格：深蓝 / 白 / 浅灰 · 专业现代简洁 · 响应式
+   ============================================================ */
+:root {
+  --navy-900: #0f2438;
+  --navy-800: #142c4c;
+  --navy-700: #1a3a5c;
+  --primary: #225ea0;
+  --primary-hover: #1a4f88;
+  --accent: #3674ae;
+  --accent-light: #e7eef7;
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --border: #dce5ef;
+  --border-soft: #e9eef5;
+  --text: #1d2c43;
+  --text-2: #53677d;
+  --text-3: #7a8ba1;
+  --success: #1e7a46;
+  --success-bg: #e8f5ec;
+  --danger: #b3261e;
+  --danger-bg: #fdecea;
+  --warning: #b06a00;
+  --warning-bg: #fff4e0;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(16,42,67,.05), 0 8px 24px rgba(16,42,67,.06);
+  --shadow-lg: 0 12px 40px rgba(16,42,67,.14);
+  --sidebar-w: 232px;
+  --topbar-h: 60px;
+}
+
