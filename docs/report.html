@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小雨的物理周报 · 作业批改</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+.trend{display:flex;gap:12px;align-items:end;margin:20px 0}
+.trend button{flex:1;padding:10px 0;background:var(--bg);color:var(--text-2)}
+.trend [aria-pressed=true]{background:var(--primary);color:white}
+.trend span{display:block;font-size:22px}
+progress{display:block;width:100%;height:16px;accent-color:var(--primary);margin:4px 0 12px}
+h3{font-size:16px;margin:16px 0 4px}
+summary{color:var(--primary);cursor:pointer;font-weight:600}
+details p{margin-top:10px}
+@media(max-width:520px){.trend{gap:6px}.trend span{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div><img src="favicon.svg" width="36" alt=""><b>作业批改</b><small>学情示例 · 虚构数据</small></div></header>
+<main>
+<div class="row"><a href="index.html">← 返回随堂练习</a><small>02　学情周报</small></div>
+<h1 style="margin-top:18px">小雨的物理周报</h1>
+<p>选择周次，对照本周错题和下一步练习。</p>
+<div class="trend" aria-label="每周正确率"></div>
+<div id="report" aria-live="polite"></div>
+<footer>每周 20 题，每个知识点 5 题。示例数据独立于随堂练习。<a href="https://github.com/ZeeMo-PKU/zeemo-homestudy-ui">查看 GitHub 源码 ↗</a></footer>
+</main>
+<script>
+const topics=['欧姆定律','串并联电路','电功率','实验探究'];
+const weeks=[
+  {hits:[2,4,3,3],question:'电阻为 8 Ω，电压为 4 V，电流是多少？',attempt:'2 A',answer:'0.5 A',why:'电流等于电压除以电阻。代入 I = 4 V ÷ 8 Ω = 0.5 A。',plan:'先写出 I = U / R，再分别用两道题练习求电阻和求电压。'},
+  {hits:[4,2,4,4],question:'两只电阻并联，两条支路电流分别为 0.2 A 和 0.3 A，干路电流是多少？',attempt:'0.3 A',answer:'0.5 A',why:'两条支路在节点处汇合。干路电流为两条支路电流之和，即 0.2 A + 0.3 A。',plan:'在电路图上圈出两个分支节点，再标出干路和支路的电流方向。'},
+  {hits:[5,4,2,4],question:'一盏 60 W 的灯正常工作 30 分钟，消耗多少千瓦时的电能？',attempt:'30 kW·h',answer:'0.03 kW·h',why:'60 W = 0.06 kW，30 分钟 = 0.5 h。用千瓦乘小时，得到 0.06 × 0.5 = 0.03 kW·h。',plan:'用同一道题分别算出焦耳数和千瓦时数，再检查两者是否相符。'},
+  {hits:[5,5,4,3],question:'探究电流与电阻的关系时，更换定值电阻后，应调节滑动变阻器使什么量保持不变？',attempt:'电流',answer:'定值电阻两端的电压',why:'实验要观察电流随电阻怎样变化，因此要控制电压。每次换电阻后，调节滑片使电压表恢复原示数，再记录电流。',plan:'画出实验电路，用三种阻值设计一张记录表，标出每次都要保持相同的量。'}
+];
+const total=w=>w.hits.reduce((a,b)=>a+b,0);
+const trend=document.querySelector('.trend');
+weeks.forEach((w,i)=>{
+ const button=document.createElement('button');
+ button.innerHTML='<span>'+total(w)*5+'%</span>第 '+(i+1)+' 周';
+ button.onclick=()=>show(i);
+ trend.append(button);
+});
+function show(i){
+ const w=weeks[i],n=total(w),weak=topics[w.hits.indexOf(Math.min(...w.hits))];
+ Array.from(trend.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ const change=i?'比上周多答对 '+(n-total(weeks[i-1]))+' 题':'首周记录';
+ const bars=topics.map((t,j)=>'<div class="row"><span>'+t+'</span><b>'+w.hits[j]+' / 5</b></div><progress aria-label="'+t+'" value="'+w.hits[j]+'" max="5"></progress>').join('');
+ document.querySelector('#report').innerHTML=`
+ <div class="grid"><section>
+ <h2>第 ${i+1} 周 · 答题情况</h2>
+ <div class="row"><strong>${n*5}%</strong><span class="tag">${change}</span></div>
+ <p>答对 ${n} 题，答错 ${20-n} 题</p><hr>
+ <h2>各知识点答对题数</h2>${bars}
+ </section><aside>
+ <small>本周重点复习</small><h2>${weak}</h2>
+ <p>${w.question}</p>
+ <div class="note"><p class="wrong">原作答　${w.attempt}</p><p class="right">正确答案　${w.answer}</p></div>
+ <details open><summary>解题思路</summary><p>${w.why}</p></details>
+ <hr><h3>下一次练习</h3><p>${w.plan}</p>
+ </aside></div>`;
+}
+show(3);
+</script>
+</body></html>

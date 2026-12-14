@@ -1,8 +1,10 @@
 # 作业批改 · 前端设计
 
-[打开交互演示](https://zeemo-pku.github.io/zeemo-homestudy-ui/) · [学生端截图](docs/preview.png) · [家长端手机截图](docs/mobile.png)
+[随堂练习](https://zeemo-pku.github.io/zeemo-homestudy-ui/) · [四周学情报告](https://zeemo-pku.github.io/zeemo-homestudy-ui/report.html) · [学生端截图](docs/preview.png) · [家长端手机截图](docs/mobile.png)
 
-从一道欧姆定律选择题开始，体验学生提交作业、教师点评、家长查看反馈的完整过程。
+这个项目面向课后辅导。学生可以查看截止时间、提交作业和复习错题，教师可以逐题批改、标注和跟踪知识点，家长可以查看孩子的作业反馈和周报。
+
+公开演示提供两个无需登录的场景。先做一道欧姆定律选择题，再打开四周学情报告，看看教师如何据此选择下一次练习。
 
 [![学生端物理作业示例](docs/preview.png)](https://zeemo-pku.github.io/zeemo-homestudy-ui/)
 
@@ -14,6 +16,16 @@
 
 演示使用虚构数据和本地判题规则，无需账号。输入只保留在当前页面内存中，刷新后清空。可直接打开 [docs/index.html](docs/index.html) 离线体验。
 
+## 从周报决定下一步练什么
+
+[切换四周数据](https://zeemo-pku.github.io/zeemo-homestudy-ui/report.html) · 每周 20 题，每个知识点 5 题。
+
+示例中，小雨第 4 周答对 17 题，比第 3 周多答对 2 题。电功率从 2/5 提高到 4/5，实验探究却从 4/5 降到 3/5。打开实验错题可以看到，小雨把需要测量的电流当成了控制变量。下一次练习可以让她先画电路图，再设计记录表，标出每次应保持相同的电压。
+
+[![学情周报及错题讲解](docs/report.png)](https://zeemo-pku.github.io/zeemo-homestudy-ui/report.html)
+
+周报使用独立的虚构样例，随堂练习不会改变周报。示例中的变化不能用于评估真实教学效果。
+
 ## 网站源码
 
 目录 | 内容
@@ -21,6 +33,8 @@
 [src/App.vue](src/App.vue) | 登录、工作台、作业提交和导航
 [src/Assignments.vue](src/Assignments.vue) | 任务发布、截止时间和试卷入口
 [src/Grading.vue](src/Grading.vue) | 逐题批改与教师评注
+[src/Analytics.vue](src/Analytics.vue) | 每周正确率、知识点和错误类型分布
+[src/WeeklyReport.vue](src/WeeklyReport.vue) | 学习周报与报告展示
 [src/WrongBook.vue](src/WrongBook.vue) | 错题回顾
 [src/ParentDashboard.vue](src/ParentDashboard.vue) | 家长视角
 [src/style.css](src/style.css) | 色彩、字号、布局和移动端适配

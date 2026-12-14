@@ -1,0 +1,21 @@
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header{background:var(--navy-800);color:white}header div,main{max-width:1120px;margin:auto;padding:0 24px}
+header div,nav,.row,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header div{padding-block:16px}header b{font-size:20px}nav{margin-left:auto;gap:5px}
+button,a{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:8px;padding:9px 18px;color:var(--primary);background:var(--accent-light)}
+button:hover{filter:brightness(.95)}nav button{background:none;color:#c2d5ed}nav [aria-pressed=true]{background:#fff;color:var(--navy-800)}
+main{padding-block:30px}h1,h2,p{margin:0}h1{font-size:28px}h2{font-size:19px;margin-bottom:14px}
+small,footer{color:var(--text-2);font-size:14px}header small{color:#bdd2ee}section,aside{background:white;border:1px solid var(--border);border-radius:14px;padding:26px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:20px;margin-top:22px}
+.row{justify-content:space-between}strong{color:var(--primary);font-size:30px}.primary{background:var(--primary);color:white}
+figure{margin:20px 0;padding:18px;background:#f5f8fc;border-radius:12px;text-align:center}
+svg{max-width:320px;width:100%;display:block;margin:auto}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.choices button{background:white;border:1px solid var(--border);text-align:left}
+.choices [aria-pressed=true]{color:var(--primary);border-color:var(--primary);background:var(--accent-light)}
+button:disabled{opacity:.5;cursor:default}.tag{font-size:14px;background:var(--success-bg);color:var(--success);padding:4px 12px;border-radius:24px}
+hr{border:0;border-top:1px solid var(--border);margin:20px 0}
+.note{background:var(--accent-light);padding:14px;border-radius:8px;margin:14px 0}
+.wrong{color:var(--danger)}.right{color:var(--success)}textarea{width:100%;padding:12px;border:1px solid var(--border);font:inherit;border-radius:8px;margin-bottom:10px}
+footer{margin-top:22px;justify-content:space-between}a{background:none;padding:0;text-decoration:none}
+@media(max-width:730px){.grid{grid-template-columns:1fr}main,header div{padding:16px}nav{margin:0;width:100%}nav button{flex:1;padding:7px}section,aside{padding:18px}h1{font-size:23px}}
