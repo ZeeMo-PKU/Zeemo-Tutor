@@ -1,0 +1,29 @@
+.grid{align-items:start;grid-template-columns:minmax(0,1.85fr) minmax(280px,1fr)}
+.case{margin-top:18px}
+.case h2,.case summary{font-size:18px;font-weight:700}
+.case summary{cursor:pointer}
+.case summary span{float:right;font-size:15px}
+.case p{margin-top:10px}
+.case ol{padding-left:22px;margin-bottom:0}
+.case li{margin-top:10px}
+.case li::marker{font-weight:bold;color:var(--primary)}
+.case .note{margin-bottom:0}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.point{padding:12px;border-radius:9px;background:#eff8f3}
+.point.miss{background:#fff1ed}
+.point b,.point small{display:block}
+.entrybox{display:flex;gap:6px;align-items:center}
+.entrybox input{width:75%;padding:9px;border:1px solid #a4bad1;font:inherit;border-radius:6px}
+.jump{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.jump:last-child{border:0}
+figure{padding:10px;margin:14px 0 0}
+figure svg{max-width:450px}
+input[type=range]{width:100%;accent-color:var(--primary)}
+.readings{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#limit{font-size:14px}
+#comment{white-space:pre-wrap;overflow-wrap:anywhere}
+aside h2{margin-bottom:8px}
+aside .primary{width:100%}
+aside hr{margin:16px 0}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:14px}.grid aside{grid-row:1}.points{grid-template-columns:1fr}.case summary{font-size:16px}.case{padding:15px}.grid aside .jump{padding:4px 0}h1{font-size:22px}}
+.case .note{margin-bottom:14px}

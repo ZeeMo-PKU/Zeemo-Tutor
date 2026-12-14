@@ -1,23 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>作业批改 · 交互演示</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="demo.css"></head>
+<title>动态电路 · 综合题判卷</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="demo.css"><link rel="stylesheet" href="case.css"></head>
 <body><header><div><img src="favicon.svg" width="36" alt=""><b>作业批改</b><small>交互演示</small><nav aria-label="切换身份"></nav></div></header>
-<main><div class="row" style="margin-bottom:18px"><small>01　随堂练习</small><a href="report.html">02　查看学情周报 →</a></div><div id="screen" aria-live="polite"></div><footer>虚构数据 · 本地模拟判卷 · 刷新后重置<a href="https://github.com/ZeeMo-PKU/zeemo-homestudy-ui">查看 GitHub 源码 ↗</a></footer></main>
-<script>
-const roles=['学生','教师','家长'], options=['A　0.5 A','B　2 A','C　3 A','D　72 A'];
-let activeRole=0,choice=-1,submitted=false,comment='';
-const diagram='<figure><svg viewBox="0 0 320 142" role="img" aria-label="电压为6伏的电源和12欧的定值电阻串联，开关闭合"><g fill="none" stroke="#244d76" stroke-width="3"><path d="M118 38H42V114H154 M166 114H278V38H202 M154 94V134 M166 103V125"/><rect x="118" y="26" width="84" height="24" fill="#d8e8fa"/></g><g font-size="16" fill="#1a3a5c" text-anchor="middle"><text x="160" y="18">12 Ω</text><text x="160" y="85">6 V</text><text x="138" y="106">+</text><text x="184" y="106">−</text></g></svg></figure>';
-function draw(){
- document.querySelector('nav').innerHTML=roles.map((r,i)=>'<button aria-pressed="'+(i===activeRole)+'" onclick="activeRole='+i+';draw()">'+r+'</button>').join('');
- const correct=choice===0;
- const result='<h2 class="'+(correct?'right':'wrong')+'">'+(correct?'回答正确':'需要订正')+'</h2><p>学生作答　'+options[choice]+'</p><p>正确答案　'+options[0]+'</p><div class="note">根据欧姆定律，用电阻两端的电压除以电阻值。<br><b>I = U / R = 6 V / 12 Ω = 0.5 A</b></div>';
- const quiz='<div class="choices">'+options.map((o,i)=>'<button aria-pressed="'+(choice===i)+'" onclick="choice='+i+';draw()">'+o+'</button>').join('')+'</div><button class="primary" '+(choice<0?'disabled':'')+' onclick="submitted=true;draw()">提交并查看判卷</button>';
- const action=activeRole===1?'<h2>教师评价</h2><textarea maxlength="200" rows="3" aria-label="教师评价" placeholder="写一句学习建议"></textarea><button class="primary" onclick="comment=document.querySelector(&quot;textarea&quot;).value.trim();activeRole=0;draw()">保存并查看学生端</button>':'<h2>教师评价</h2><p id="comment"></p>';
- const info=!submitted?(activeRole===0?'<p>选择答案后提交，查看解题过程。</p><hr><h2>试试不同身份</h2><p>切换到教师端写下评语，再到家长端查看反馈。</p>':'<p>学生尚未提交，请先在学生端完成练习。</p><br><button onclick="activeRole=0;draw()">去学生端作答</button>'):'<div class="row"><strong>'+(correct?2:0)+' / 2 分</strong><span class="tag">'+(correct?'已掌握':'待复习')+'</span></div><hr>'+action;
- document.querySelector('#screen').innerHTML='<div class="row"><div><small>九年级物理　/　'+['我的作业','作业批改','孩子的学习记录'][activeRole]+'</small><h1>欧姆定律 · 随堂练习</h1></div><span class="tag">'+(submitted?'已批改':'待完成')+'</span></div><div class="grid"><section><h2>第 1 题　<small>单项选择 · 2 分</small></h2><p>如图，电源电压为 6 V，定值电阻为 12 Ω。忽略导线电阻，通过电阻的电流是多少？</p>'+diagram+(submitted?result:activeRole===0?quiz:'')+'</section><aside><h2>'+['作业进度','小雨的作业','小雨的学习进度'][activeRole]+'</h2><div class="row"><small>完成题数</small><b>'+(submitted?1:0)+' / 1</b></div><hr>'+info+(submitted?'<hr><button onclick="choice=-1;submitted=false;activeRole=0;comment=&quot;&quot;;draw()">重新体验</button>':'')+'</aside></div>';
- if(document.querySelector('textarea'))document.querySelector('textarea').value=comment;
- if(document.querySelector('#comment'))document.querySelector('#comment').textContent=comment||'暂无评语，可切换到教师端添加。';
-}
-draw();
-</script></body></html>
+<main><div class="row" style="margin-bottom:18px"><small>01　综合题判卷</small><a href="report.html">02　查看学情周报 →</a></div><div id="screen" aria-live="polite"></div><footer>虚构数据 · 本地模拟判卷 · 刷新后重置<a href="https://github.com/ZeeMo-PKU/zeemo-homestudy-ui">查看 GitHub 源码 ↗</a></footer></main>
+<script src="case.js"></script></body></html>
