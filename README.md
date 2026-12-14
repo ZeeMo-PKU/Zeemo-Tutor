@@ -1,20 +1,20 @@
 # 作业批改 · 前端设计
 
-[单题挑战](https://zeemo-pku.github.io/zeemo-homestudy-ui/challenge.html) · [四周学情报告](https://zeemo-pku.github.io/zeemo-homestudy-ui/report.html) · [学生端截图](docs/preview.png) · [家长端手机截图](docs/mobile.png)
+[单题挑战](https://zeemo-pku.github.io/zeemo-homestudy-ui/challenge.html?v=choice1) · [四周学情报告](https://zeemo-pku.github.io/zeemo-homestudy-ui/report.html) · [学生端截图](docs/preview.png) · [家长端手机截图](docs/mobile.png)
 
 这个项目面向课后辅导。学生可以查看截止时间、提交作业和复习错题，教师可以逐题批改、标注和跟踪知识点，家长可以查看孩子的作业反馈和周报。
 
-公开演示提供两个无需登录的场景。先看一份动态电路综合题的批改样卷，再打开四周学情报告，看看教师如何据此选择下一次练习。
+公开演示提供两个无需登录的场景。先挑战一道动态电路单选题，再打开四周学情报告，看看教师如何据此选择下一次练习。
 
-[![学生端物理作业示例](docs/preview.png)](https://zeemo-pku.github.io/zeemo-homestudy-ui/challenge.html)
+[![学生端物理作业示例](docs/preview.png)](https://zeemo-pku.github.io/zeemo-homestudy-ui/challenge.html?v=choice1)
 
 ## 试用演示
 
-1. 打开样卷，只求一个最大功率。小雨找到一个满足限制的终点，却忽略了滑片从起点移到终点的过程。
+1. 从四个选项中选出最大输出功率，提交后查看针对所选答案的反馈。
 2. 切换到教师端，写下评语并保存。
-3. 切换到家长端查看反馈。点击「自己做一遍」可独立作答，提交后拖动滑片验证哪些位置可以连续到达。
+3. 切换到家长端查看反馈。拖动滑片验证哪些位置可以连续到达，点击「重新作答」清空本次记录。
 
-样卷展示预设的过程评分，自主作答仅核对最终数值。演示使用虚构数据和本地判题规则，无需账号。输入只保留在当前页面内存中，刷新后清空。可直接打开 [docs/index.html](docs/index.html) 离线体验。
+演示使用虚构数据和本地判题规则，无需账号。输入只保留在当前页面内存中，刷新后清空。可直接打开 [docs/index.html](docs/index.html) 离线体验。
 
 ## 从周报决定下一步练什么
 

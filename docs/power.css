@@ -24,3 +24,13 @@ input[type=number]{display:block;width:100%;font:inherit;padding:10px;border:1px
 #comment{white-space:pre-wrap;overflow-wrap:anywhere}
 aside .primary{width:100%}
 @media(max-width:800px){.grid{grid-template-columns:1fr;gap:14px}.grid>div{display:contents}.grid aside{grid-row:2}.case{margin:0}.presets button{padding:6px}h1{font-size:22px}}
+#quiz fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
+#quiz legend{font-size:19px;font-weight:700;margin-bottom:6px;padding:0}
+.option{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:10px;cursor:pointer;font-weight:600}
+.option input{width:18px;height:18px;margin:0;accent-color:var(--primary)}
+.option:hover,.option:has(:checked){border-color:var(--primary);background:var(--accent-light);color:var(--primary)}
+.option:focus-within{outline:2px solid var(--primary);outline-offset:2px}
+#quiz small{display:block;margin-top:10px;text-align:center}
+#result{scroll-margin:20px}
+#explain{scroll-margin:18px}
+@media(max-width:800px){.grid>aside{grid-row:2}.option{padding:11px;margin-top:8px}}
