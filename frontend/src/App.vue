@@ -189,7 +189,7 @@ async function detail(row){await run(async()=>{selected.value=null;photos.value=
       <div class="eyebrow">PRIVATE LEARNING STUDIO</div>
       <h1>欢迎回来</h1>
       <p>{{ app ? "使用教师、学生或家长账号登录。" : "当前为界面预览，尚未连接云端。" }}</p>
-      <a v-if="!app" href="https://zeemo-pku.github.io/zeemo-homestudy-ui/">打开交互演示</a><form v-else @submit.prevent="login">
+      <a v-if="!app" href="https://zeemo-pku.github.io/Zeemo-Tutor/">打开交互演示</a><form v-else @submit.prevent="login">
         <label>用户名<input v-model="username" autocomplete="username" required></label>
         <label>密码<input type="password" v-model="password" autocomplete="current-password" required></label>
         <button class="primary" :disabled="busy">{{busy?'处理中…':'登录'}}</button>

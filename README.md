@@ -1,16 +1,16 @@
-# Zeemo 作业批改与学情分析
+# Zeemo-Tutor · 作业批改与学情分析
 
 [MIT 许可证](LICENSE) · [自部署指南](DEPLOYMENT.md) · [技术架构](ARCHITECTURE.md) · [环境配置](CONFIG_REQUIRED.md)
 
 本仓库提供 Vue 前端、四个 Node.js 云函数、PostgreSQL 迁移、运维脚本和测试。完整系统运行在部署者自己的 CloudBase 环境中。GitHub Pages 提供独立的离线示例。
 
-[单题挑战](https://zeemo-pku.github.io/zeemo-homestudy-ui/challenge.html?v=choice1) · [四周学情报告](https://zeemo-pku.github.io/zeemo-homestudy-ui/report.html) · [学生端截图](docs/preview.png) · [家长端手机截图](docs/mobile.png)
+[单题挑战](https://zeemo-pku.github.io/Zeemo-Tutor/challenge.html?v=choice1) · [四周学情报告](https://zeemo-pku.github.io/Zeemo-Tutor/report.html) · [学生端截图](docs/preview.png) · [家长端手机截图](docs/mobile.png)
 
 这个项目面向课后辅导。学生可以查看截止时间、提交作业和复习错题，教师可以逐题批改、标注和跟踪知识点，家长可以查看孩子的作业反馈和周报。
 
 公开演示提供两个无需登录的场景。先挑战一道动态电路单选题，再打开四周学情报告，看看教师如何据此选择下一次练习。
 
-[![学生端物理作业示例](docs/preview.png)](https://zeemo-pku.github.io/zeemo-homestudy-ui/challenge.html?v=choice1)
+[![学生端物理作业示例](docs/preview.png)](https://zeemo-pku.github.io/Zeemo-Tutor/challenge.html?v=choice1)
 
 ## 试用演示
 
@@ -22,11 +22,11 @@
 
 ## 从周报决定下一步练什么
 
-[切换四周数据](https://zeemo-pku.github.io/zeemo-homestudy-ui/report.html) · 每周 20 题，每个知识点 5 题。
+[切换四周数据](https://zeemo-pku.github.io/Zeemo-Tutor/report.html) · 每周 20 题，每个知识点 5 题。
 
 示例中，小雨第 4 周答对 17 题，比第 3 周多答对 2 题。电功率从 2/5 提高到 4/5，实验探究却从 4/5 降到 3/5。打开实验错题可以看到，小雨把需要测量的电流当成了控制变量。下一次练习可以让她先画电路图，再设计记录表，标出每次应保持相同的电压。
 
-[![学情周报及错题讲解](docs/report.png)](https://zeemo-pku.github.io/zeemo-homestudy-ui/report.html)
+[![学情周报及错题讲解](docs/report.png)](https://zeemo-pku.github.io/Zeemo-Tutor/report.html)
 
 周报使用独立的虚构样例，单题挑战不会改变周报。示例中的变化不能用于评估真实教学效果。
 
