@@ -1,0 +1,48 @@
+{
+  "envId": "REPLACE_WITH_YOUR_ENV_ID",
+  "database": {
+    "type": "postgresql"
+  },
+  "functionRoot": "./functions",
+  "functions": [
+    {
+      "name": "tutor-grade",
+      "runtime": "Nodejs24.11",
+      "handler": "index.main",
+      "timeout": 120,
+      "memorySize": 512,
+      "installDependency": false
+    },
+    {
+      "name": "tutor-learn",
+      "runtime": "Nodejs24.11",
+      "handler": "index.main",
+      "timeout": 120,
+      "memorySize": 512,
+      "installDependency": false
+    },
+    {
+      "name": "tutor-admin",
+      "runtime": "Nodejs24.11",
+      "handler": "index.main",
+      "timeout": 120,
+      "memorySize": 512,
+      "installDependency": true
+    },
+    {
+      "name": "tutor-worker",
+      "runtime": "Nodejs24.11",
+      "handler": "index.main",
+      "timeout": 120,
+      "memorySize": 512,
+      "installDependency": true,
+      "triggers": [
+        {
+          "name": "zeemoAiTaskTick",
+          "type": "timer",
+          "config": "0 */1 * * * * *"
+        }
+      ]
+    }
+  ]
+}

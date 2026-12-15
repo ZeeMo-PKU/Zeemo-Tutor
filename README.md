@@ -1,4 +1,8 @@
-# 作业批改 · 前端设计
+# Zeemo 作业批改与学情分析
+
+[MIT 许可证](LICENSE) · [自部署指南](DEPLOYMENT.md) · [技术架构](ARCHITECTURE.md) · [环境配置](CONFIG_REQUIRED.md)
+
+本仓库提供 Vue 前端、四个 Node.js 云函数、PostgreSQL 迁移、运维脚本和测试。完整系统运行在部署者自己的 CloudBase 环境中。GitHub Pages 提供独立的离线示例。
 
 [单题挑战](https://zeemo-pku.github.io/zeemo-homestudy-ui/challenge.html?v=choice1) · [四周学情报告](https://zeemo-pku.github.io/zeemo-homestudy-ui/report.html) · [学生端截图](docs/preview.png) · [家长端手机截图](docs/mobile.png)
 
@@ -30,14 +34,19 @@
 
 目录 | 内容
 --- | ---
-[src/App.vue](src/App.vue) | 登录、工作台、作业提交和导航
-[src/Assignments.vue](src/Assignments.vue) | 任务发布、截止时间和试卷入口
-[src/Grading.vue](src/Grading.vue) | 逐题批改与教师评注
-[src/Analytics.vue](src/Analytics.vue) | 每周正确率、知识点和错误类型分布
-[src/WeeklyReport.vue](src/WeeklyReport.vue) | 学习周报与报告展示
-[src/WrongBook.vue](src/WrongBook.vue) | 错题回顾
-[src/ParentDashboard.vue](src/ParentDashboard.vue) | 家长视角
-[src/style.css](src/style.css) | 色彩、字号、布局和移动端适配
+[frontend/src/App.vue](frontend/src/App.vue) | 登录、工作台、作业提交和导航
+[frontend/src/Assignments.vue](frontend/src/Assignments.vue) | 任务发布、截止时间和试卷入口
+[frontend/src/Grading.vue](frontend/src/Grading.vue) | 逐题批改与教师评注
+[frontend/src/Analytics.vue](frontend/src/Analytics.vue) | 每周正确率、知识点和错误类型分布
+[frontend/src/WeeklyReport.vue](frontend/src/WeeklyReport.vue) | 学习周报与报告展示
+[frontend/src/WrongBook.vue](frontend/src/WrongBook.vue) | 错题回顾
+[frontend/src/ParentDashboard.vue](frontend/src/ParentDashboard.vue) | 家长视角
+[frontend/src/style.css](frontend/src/style.css) | 色彩、字号、布局和移动端适配
+[functions/](functions/) | 账号管理、判卷、异步任务、学习报告与邮件通知
+[cloudbase/migrations/](cloudbase/migrations/) | 数据表、行级权限、私有存储、作业与邮件队列
+[database/](database/) | 初始教师和学生账号绑定模板
+[scripts/](scripts/) | 数据导出和访问权限检查
+[tests/](tests/) | 使用模拟服务的 Node.js 测试
 [docs/](docs/) | GitHub Pages 独立演示，简化了正式网站的流程
 
 ## 本地运行 Vue 前端
@@ -45,10 +54,14 @@
 使用 Node.js 24 和 npm，在仓库根目录执行以下命令。
 
 ~~~sh
+cd frontend
 npm ci
 npm run dev
 ~~~
 
-运行 npm run build 可生成生产构建。默认显示未连接云端的预览入口。接入自己的服务时，将 .env.example 复制为 .env.local，填写自己的 CloudBase 环境 ID 和前端可公开密钥。完整登录、存储、任务管理和 AI 判卷还需要配套数据库、访问策略与云函数，本仓库仅包含前端。请勿把服务端密钥写入 VITE_ 变量。
+运行 npm run build 可生成生产构建。默认显示未连接云端的预览入口。接入自己的服务时，将 .env.example 复制为 .env.local，填写自己的 CloudBase 环境 ID 和前端可公开密钥。完整登录、存储、任务管理和 AI 判卷还需要配套数据库、访问策略与云函数，相关源码及初始化步骤见[自部署指南](DEPLOYMENT.md)。请勿把服务端密钥写入 VITE_ 变量。
 
-图标改编自 [Lucide Book Open Check](https://lucide.dev/icons/book-open-check)，许可声明见 [favicon.svg](public/favicon.svg)。
+图标改编自 [Lucide Book Open Check](https://lucide.dev/icons/book-open-check)，许可声明见 [favicon.svg](frontend/public/favicon.svg)。
+
+
+项目自有代码按 [MIT](LICENSE) 授权。第三方依赖和图标保留各自许可。仓库不含生产密钥、用户数据或教学材料。

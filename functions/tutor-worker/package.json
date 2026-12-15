@@ -1,0 +1,13 @@
+{
+  "name": "tutor-worker",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "description": "Persistent grading and submission notification worker",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.7"
+  }
+}

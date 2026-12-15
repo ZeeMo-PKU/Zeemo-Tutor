@@ -1,0 +1,1 @@
+{"name":"tutor-admin","version":"0.5.0","private":true,"main":"index.js","dependencies":{"@cloudbase/manager-node":"^5.10.9"}}
